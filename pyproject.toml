@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "leakguard"
+version = "0.1.0.dev0"
+description = "Runtime detection of preprocessing data leakage in scikit-learn pipelines."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "martex-dev", email = "144735199+martex-dev@users.noreply.github.com" }]
+keywords = ["data-leakage", "cross-validation", "scikit-learn", "machine-learning", "testing"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = ["numpy>=1.23", "pandas>=1.5", "scikit-learn>=1.4"]
+
+[project.optional-dependencies]
+test = ["pytest>=7", "pytest-cov"]
+
+[project.urls]
+Homepage = "https://github.com/martex-dev/leakguard"
+Repository = "https://github.com/martex-dev/leakguard"
+Issues = "https://github.com/martex-dev/leakguard/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "src"]
+addopts = "--doctest-modules"
+
+[tool.black]
+line-length = 100
+
+[tool.coverage.run]
+source = ["leakguard"]
